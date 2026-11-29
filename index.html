@@ -504,6 +504,31 @@
         margin: 10px 0;
     }
 
+    /* 🌟 长按只弹操作菜单：禁止系统文本选择、放大镜和系统气泡菜单 */
+    #chat-container,
+    .chat-msg-row,
+    .chat-msg-content,
+    .chat-bubble,
+    .chat-bubble-plain,
+    .voice-text,
+    .quote-block,
+    .chat-time-divider {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-user-drag: none;
+    }
+    /* 输入框仍然可以正常选中、编辑 */
+    .chat-input-field,
+    textarea,
+    input {
+        -webkit-user-select: text;
+        user-select: text;
+        -webkit-touch-callout: default;
+    }
+
     /* 🌟 底栏变回图二样式 (加入 iOS 安全区适配) */
     .chat-input-bar {
         flex-shrink: 0; background-color: #ffffff; padding: 10px 15px calc(15px + env(safe-area-inset-bottom)); 
@@ -1274,7 +1299,8 @@
     .chat-msg-row.right .voice-bubble { flex-direction: row-reverse; }
     
     /* 🌟 多选模式底栏 */
-    #multi-select-bar { display: none; padding: 10px; background: #f5f5f7; justify-content: space-between; align-items: center; position: absolute; bottom: 0; width: 100%; z-index: 4005; border-top: 1px solid #e5e5ea; box-sizing: border-box; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+    /* 改为正常文档流布局：占位而不是覆盖在聊天内容上，避免遮挡最后一条消息 */
+    #multi-select-bar { display: none; padding: 10px; background: #f5f5f7; justify-content: space-between; align-items: center; flex-shrink: 0; position: relative; width: 100%; z-index: 4005; border-top: 1px solid #e5e5ea; box-sizing: border-box; padding-bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateZ(0); }
     
     /* 🌟 消息长按操作菜单 (重新设计布局，适配8个功能) */
     #msg-action-menu {
@@ -2344,6 +2370,18 @@
         <div class="modal-actions">
             <button class="modal-btn cancel" onclick="document.getElementById('split-msg-modal').classList.remove('active')">取消</button>
             <button class="modal-btn confirm" onclick="confirmSplitMessage()">确认拆分</button>
+        </div>
+    </div>
+</div>
+
+<!-- 翻译结果弹窗 -->
+<div class="modal-overlay" id="translate-result-modal" style="z-index: 9500;">
+    <div class="modal-content">
+        <div class="modal-title">翻译</div>
+        <div id="translate-result-text" style="font-size: 15px; line-height: 1.6; color: #333; background: #f7f7fa; border-radius: 12px; padding: 12px; min-height: 80px; max-height: 45vh; overflow-y: auto; white-space: pre-wrap; -webkit-user-select: text; user-select: text;"></div>
+        <div class="modal-actions">
+            <button class="modal-btn cancel" onclick="document.getElementById('translate-result-modal').classList.remove('active')">关闭</button>
+            <button class="modal-btn confirm" onclick="copyTranslationResult()">复制译文</button>
         </div>
     </div>
 </div>
@@ -5152,6 +5190,13 @@
     let currentTargetRow = null;
     const chatContainerEl = document.getElementById('chat-container');
 
+    // 阻止聊天区内的系统文本选择（iOS 上会弹蓝色手柄和“拷贝/查询/翻译”系统条）
+    document.addEventListener('selectstart', function(e) {
+        if (e.target && e.target.closest && e.target.closest('#chat-container')) {
+            e.preventDefault();
+        }
+    }, {capture: true});
+
     chatContainerEl.addEventListener('touchstart', function(e) {
         if (isMultiSelectMode) return;
         const row = e.target.closest('.chat-msg-row');
@@ -6490,7 +6535,15 @@
         if (e && e.cancelable) e.preventDefault();
         currentMsgId = msgRow.dataset.msgId;
         currentMsgRow = msgRow;
-        
+
+        // 清掉系统文本选择，避免 iOS 的“拷贝/查询/翻译”系统条盖住自己的菜单
+        try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch (err) {}
+        // 每次打开先恢复所有功能可点，再按消息类型置灰，避免上一轮的状态残留
+        document.querySelectorAll('#msg-action-menu .msg-action-item').forEach(item => {
+            item.style.opacity = '1';
+            item.style.pointerEvents = 'auto';
+        });
+
         const history = await getChatHistory(currentChatCharId);
         const msg = history.find(m => m.id === currentMsgId);
         if (!msg) return;
@@ -6520,34 +6573,16 @@
         menu.style.top = `${top}px`;
         menu.style.left = `${left}px`;
 
-        // 撤回按钮判断
-        const recallBtn = document.getElementById('action-recall');
-        if (msg.isSelf && Date.now() - msg.time > 120000) { // 超过2分钟不可撤回
-            recallBtn.style.opacity = '0.5';
-            recallBtn.style.pointerEvents = 'none';
-        } else {
-            recallBtn.style.opacity = '1';
-            recallBtn.style.pointerEvents = 'auto';
-        }
-
-        // 编辑、拆分按钮判断
-        const editBtn = document.querySelector('.msg-action-item[onclick="msgActionEdit()"]');
-        const splitBtn = document.querySelector('.msg-action-item[onclick="msgActionSplit()"]');
-        if (msg.type !== 'text' || !msg.isSelf) {
-            editBtn.style.opacity = '0.5'; editBtn.style.pointerEvents = 'none';
-        } else {
-            editBtn.style.opacity = '1'; editBtn.style.pointerEvents = 'auto';
-        }
-        
-        if (msg.type !== 'text') {
-            splitBtn.style.opacity = '0.5'; splitBtn.style.pointerEvents = 'none';
-        } else {
-            splitBtn.style.opacity = '1'; splitBtn.style.pointerEvents = 'auto';
-        }
+        // 八个功能始终可点：不再按消息类型/时间置灰
+        // （编辑、拆分对文字消息生效；撤回任意时间都可执行；不支持的类型点了会给提示）
     }
 
     function closeMsgActionMenu() {
         document.getElementById('msg-action-menu').style.display = 'none';
+        document.querySelectorAll('#msg-action-menu .msg-action-item').forEach(item => {
+            item.style.opacity = '1';
+            item.style.pointerEvents = 'auto';
+        });
         currentMsgId = null;
         currentMsgRow = null;
     }
@@ -6557,6 +6592,8 @@
         const msg = history.find(m => m.id === currentMsgId);
         if (msg && msg.text) {
             navigator.clipboard.writeText(msg.text).then(() => alert('已复制')).catch(() => alert('复制失败'));
+        } else {
+            alert('这条消息没有可复制的文字');
         }
         closeMsgActionMenu();
     }
@@ -6566,9 +6603,9 @@
         currentEditMsgId = currentMsgId;
         const history = await getChatHistory(currentChatCharId);
         const msg = history.find(m => m.id === currentEditMsgId);
-        if (!msg || msg.type !== 'text' || !msg.isSelf) return;
-        
-        document.getElementById('edit-msg-input').value = msg.text;
+        if (!msg) { closeMsgActionMenu(); return; }
+
+        document.getElementById('edit-msg-input').value = msg.text || '';
         document.getElementById('edit-msg-modal').classList.add('active');
         closeMsgActionMenu();
     }
@@ -6593,7 +6630,8 @@
         if (!currentSplitMsgId) { alert('未找到消息'); return; }
         const history = await getChatHistory(currentChatCharId);
         const msg = history.find(m => m.id === currentSplitMsgId);
-        if (!msg || msg.type !== 'text') return;
+        if (!msg) { alert('未找到消息'); closeMsgActionMenu(); return; }
+        if (msg.type !== 'text') { alert('只有文字消息可以拆分'); closeMsgActionMenu(); return; }
         
         document.getElementById('split-msg-input').value = msg.text;
         document.getElementById('split-msg-modal').classList.add('active');
@@ -6679,11 +6717,7 @@
         }
         const msg = history[msgIndex];
         
-        if (msg.isSelf && Date.now() - msg.time > 120000) {
-            alert('超过2分钟的消息不能撤回');
-            closeMsgActionMenu();
-            return;
-        }
+        // 撤回不再限制 2 分钟，随时可以撤回
 
         if (msg.isSelf) {
             msg.originalText = msg.text;
@@ -6706,7 +6740,56 @@
         closeMsgActionMenu();
     }
 
-    function msgActionTranslate() { alert('暂未实现翻译功能'); closeMsgActionMenu(); }
+    let lastTranslationText = '';
+    async function msgActionTranslate() {
+        const targetId = currentMsgId;
+        closeMsgActionMenu();
+
+        const history = await getChatHistory(currentChatCharId);
+        const msg = history.find(m => m.id === targetId);
+        if (!msg || !msg.text) { alert('这条消息没有可翻译的文字'); return; }
+
+        const configStr = localStorage.getItem('settings_api_config');
+        if (!configStr) { alert('请先在 设置 -> API接口 中配置并保存模型参数！'); return; }
+        const config = safeParseJSON(configStr, null);
+        if (!config || !config.url || !config.key) { alert('API 配置不完整！'); return; }
+
+        const modal = document.getElementById('translate-result-modal');
+        const box = document.getElementById('translate-result-text');
+        lastTranslationText = '';
+        box.textContent = '翻译中…';
+        modal.classList.add('active');
+
+        try {
+            const res = await fetch(`${config.url.replace(/\/$/, '')}/chat/completions`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${config.key}` },
+                body: JSON.stringify({
+                    model: config.model,
+                    messages: [
+                        { role: 'system', content: '你是翻译。把用户给出的文本翻译成自然、口语化的简体中文；如果原文已经是简体中文，就翻译成地道英文。只输出译文本身，不要解释、不要加引号。' },
+                        { role: 'user', content: msg.text }
+                    ],
+                    temperature: 0.3
+                })
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            const out = ((data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '').trim();
+            if (!out) throw new Error('返回内容为空');
+            lastTranslationText = out;
+            box.textContent = out;
+        } catch (err) {
+            box.textContent = '翻译失败：' + err.message;
+        }
+    }
+
+    function copyTranslationResult() {
+        if (!lastTranslationText) { alert('还没有可复制的译文'); return; }
+        navigator.clipboard.writeText(lastTranslationText)
+            .then(() => alert('已复制译文'))
+            .catch(() => alert('复制失败，请长按译文手动复制'));
+    }
 
     // 语音消息切换文字 (微信风格)
     function toggleVoiceText(e, el) {
@@ -6720,45 +6803,72 @@
     // 多选模式
     let isMultiSelectMode = false;
     let selectedMsgIds = new Set();
+    let multiSelectBottomGap = 0; // 进入多选前，视口底部距内容底部的距离
+
+    // 记录当前滚动位置（以“距底部距离”记录，布局高度变化时也能还原）
+    function recordChatBottomGap() {
+        const container = document.getElementById('chat-container');
+        if (!container) return;
+        multiSelectBottomGap = Math.max(0, container.scrollHeight - container.scrollTop - container.clientHeight);
+    }
+
+    // 布局变化后还原滚动位置；到底部时确保最后一条完整露出
+    function restoreChatScrollAfterLayout() {
+        const container = document.getElementById('chat-container');
+        if (!container) return;
+        const apply = () => {
+            const c = document.getElementById('chat-container');
+            if (!c) return;
+            const maxScroll = Math.max(0, c.scrollHeight - c.clientHeight);
+            const target = c.scrollHeight - c.clientHeight - multiSelectBottomGap;
+            c.scrollTop = Math.min(Math.max(0, target), maxScroll);
+        };
+        apply();
+        requestAnimationFrame(apply);
+        setTimeout(apply, 60);
+        setTimeout(apply, 200); // 兜底：等到底栏过渡/布局完全稳定
+    }
 
     function enterMultiSelect() {
         closeMsgActionMenu();
         if (!isMultiSelectMode) {
             isMultiSelectMode = true;
+            recordChatBottomGap();
+
             document.getElementById('multi-select-bar').style.display = 'flex';
             const chatInputBar = document.getElementById('chat-input-bar');
             if(chatInputBar) chatInputBar.style.display = 'none';
-            
-            const container = document.getElementById('chat-container');
-            container.style.paddingBottom = '90px'; // 增加底部留白，防止被多选栏遮挡
-            container.scrollTop = container.scrollHeight; // 强制滚动到底部
-            
+
             document.querySelectorAll('.chat-msg-row').forEach(row => {
                 row.classList.add('multi-selectable');
                 row.classList.remove('multi-selected');
             });
             selectedMsgIds.clear();
             updateMultiSelectCount();
+
+            // 底栏已改为正常布局占位，等布局更新后按原位置还原滚动
+            if (multiSelectBottomGap < 8) multiSelectBottomGap = 0; // 原本就在底部
+            restoreChatScrollAfterLayout();
         }
     }
 
     function cancelMultiSelect() {
         isMultiSelectMode = false;
         selectedMsgIds.clear();
-        
+        recordChatBottomGap();
+
         const multiSelectBar = document.getElementById('multi-select-bar');
         if(multiSelectBar) multiSelectBar.style.display = 'none';
-        
+
         const chatInputBar = document.getElementById('chat-input-bar');
         if(chatInputBar) chatInputBar.style.display = 'flex';
-        
-        const container = document.getElementById('chat-container');
-        container.style.paddingBottom = '20px'; // 恢复默认
-        
+
         document.querySelectorAll('.chat-msg-row').forEach(row => {
             row.classList.remove('multi-selectable', 'multi-selected');
         });
         updateMultiSelectCount();
+
+        restoreChatScrollAfterLayout();
     }
 
     function updateMultiSelectCount() {
