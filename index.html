@@ -243,22 +243,22 @@
 
     /* --- 讯言 App 界面样式 (首页) --- */
     #xunyan-screen { background-color: #ffffff; z-index: 2000; padding: 0; }
-    .xy-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px 5px; }
+    .xy-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 24px 1px; }
     .xy-header svg { width: 24px; height: 24px; fill: none; stroke: #555; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; }
-    .xy-profile-section { display: flex; padding: 10px 24px 20px; gap: 20px; }
-    .xy-avatar { width: 100px; height: 100px; border-radius: 50%; background-color: #555; background-size: cover; background-position: center; cursor: pointer; flex-shrink: 0; }
+    .xy-profile-section { display: flex; padding: 12px 24px 6px; gap: 18px; }
+    .xy-avatar { width: 88px; height: 88px; margin-top: 0; border-radius: 50%; background-color: #555; background-size: cover; background-position: center; cursor: pointer; flex-shrink: 0; }
     .xy-info { display: flex; flex-direction: column; justify-content: center; flex-grow: 1; }
-    .xy-name { font-size: 20px; font-weight: 600; color: #1c1c1e; margin: 0 0 4px 0; }
-    .xy-role { font-size: 13px; color: #8e8e93; margin: 0 0 12px 0; }
-    .xy-divider { width: 40px; height: 2px; background-color: #b0c4de; margin-bottom: 16px; }
-    .xy-stats { display: flex; gap: 24px; }
+    .xy-name { font-size: 18px; font-weight: 600; color: #1c1c1e; margin: 0 0 3px 0; }
+    .xy-role { font-size: 12px; color: #8e8e93; margin: 0 0 9px 0; }
+    .xy-divider { width: 36px; height: 2px; background-color: #b0c4de; margin-bottom: 12px; }
+    .xy-stats { display: flex; gap: 22px; }
     .xy-stat-item { display: flex; flex-direction: column; align-items: center; }
-    .xy-stat-num { font-size: 16px; font-weight: 600; color: #1c1c1e; }
-    .xy-stat-label { font-size: 11px; color: #1c1c1e; margin-top: 2px; }
-    .xy-actions-row { display: flex; justify-content: space-between; padding: 10px 30px 20px; border-bottom: 1px solid #f0f0f0; }
-    .xy-action-btn { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
-    .xy-action-btn svg { width: 24px; height: 24px; fill: none; stroke: #555; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    .xy-action-btn span { font-size: 12px; color: #8e8e93; }
+    .xy-stat-num { font-size: 15px; font-weight: 600; color: #1c1c1e; }
+    .xy-stat-label { font-size: 10.5px; color: #1c1c1e; margin-top: 2px; }
+    .xy-actions-row { display: flex; justify-content: space-between; padding: 6px 30px 14px; border-bottom: 1px solid #f0f0f0; }
+    .xy-action-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+    .xy-action-btn svg { width: 22px; height: 22px; fill: none; stroke: #555; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .xy-action-btn span { font-size: 11.5px; color: #8e8e93; }
     
     /* 讯言 Messages 列表 */
     .xy-messages-section { padding: 20px 24px; }
@@ -273,6 +273,7 @@
     .xy-msg-meta { text-align: right; display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
     .xy-msg-time { font-size: 13px; color: #8e8e93; }
     .pin-badge { background-color: #e5e5ea; color: #666; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: normal; }
+    .xy-msg-empty { text-align: center; color: #999; font-size: 13px; line-height: 1.8; padding: 34px 0 20px; }
 
     /* --- 讯言 App Blog 界面 --- */
     #blog-screen { background-color: #ffffff; z-index: 2000; padding: 20px 20px 0 20px; color: #1c1c1e; }
@@ -1045,7 +1046,7 @@
     .st-back { background: #fff; border: 1px solid #dedede; }
     .st-back svg { stroke: #111; }
     .st-profile { border-top-color: #e9e9e9; border-bottom-color: #e9e9e9; }
-    .st-avatar { background: #111 !important; border: 1px solid #111; box-shadow: none; color: #fff; }
+    #settings-screen .st-avatar { background-color: #111; background-image: none; border: 1px solid #111; box-shadow: none; color: #fff; }
     .st-name, .st-title, .st-label span { color: #111; }
     .st-sub, .st-desc, .st-footer, .st-version, .st-label em { color: #9a9a9a; }
     .st-arrow { border-color: #bdbdbd; }
@@ -1592,12 +1593,42 @@
     .music-gd-more { width: 100%; border: none; border-radius: 12px; background: #f2f2f7; color: #555; font-family: inherit; font-size: 12px; padding: 10px; margin: 2px 0 12px; cursor: pointer; }
     .music-gd-empty { padding: 26px 8px; text-align: center; color: #999; font-size: 12px; line-height: 1.8; }
 
+    /* 收藏与正在播放 */
+    .music-fav-btn { width: 30px; height: 30px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #c7c7cc; cursor: pointer; }
+    .music-fav-btn svg { width: 17px; height: 17px; fill: currentColor; }
+    .music-fav-btn.faved { color: #111; }
+    .music-gd-fav-filter { flex-shrink: 0; display: flex; align-items: center; gap: 3px; border: 1px solid #e6e6ea; background: #fff; color: #111; font-family: inherit; font-size: 11px; font-weight: 650; padding: 4px 8px; border-radius: 9px; cursor: pointer; }
+    .music-gd-fav-filter svg { width: 13px; height: 13px; fill: currentColor; }
+    .music-gd-fav-filter.active { background: #111; color: #fff; border-color: #111; border-radius: 9px; padding: 5px 8px; }
+    .music-now-bar { flex-shrink: 0; display: flex; align-items: center; gap: 11px; margin: 10px 20px 2px; padding: 9px 12px; background: #fff; border-radius: 17px; box-shadow: 0 4px 16px rgba(0,0,0,.06); cursor: pointer; min-height: 62px; box-sizing: border-box; }
+    .music-now-bar.empty { opacity: .72; }
+    .music-now-cover { width: 44px; height: 44px; border-radius: 10px; background-color: #e9e9ed; background-size: cover; background-position: center; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #a8a8ae; font-size: 18px; }
+    .music-now-info { flex: 1; min-width: 0; }
+    .music-now-kicker { font-size: 8px; font-weight: 750; letter-spacing: 2px; color: #a0a0a6; line-height: 1.4; }
+    .music-now-title { font-size: 13.5px; font-weight: 750; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; margin-top: 1px; }
+    .music-now-artist { font-size: 10.5px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .music-now-fav { width: 28px; height: 28px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #c7c7cc; cursor: pointer; }
+    .music-now-fav svg { width: 16px; height: 16px; fill: currentColor; }
+    .music-now-fav.faved { color: #111; }
+    .music-now-play { width: 33px; height: 33px; border-radius: 50%; border: none; background: #111; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; padding: 0; }
+    .music-now-play svg { width: 14px; height: 14px; fill: #fff; }
+    .music-skip-btn { border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .music-skip-btn:active { opacity: .6; }
+    .playing-head-actions { display: flex; align-items: center; gap: 14px; }
+    .playing-fav-btn { border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #c7c7cc; }
+    .playing-fav-btn svg { width: 22px; height: 22px; fill: currentColor; stroke: none; }
+    .playing-fav-btn.faved { color: #111; }
+
     /* 播放界面 (图五) */
     #music-playing-screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #ffffff; z-index: 10; display: none; flex-direction: column; padding: 20px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     #music-playing-screen.active { display: flex; }
-    .playing-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 30px; }
+    .playing-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 0 30px; }
     .playing-header svg { width: 24px; height: 24px; stroke: #000; stroke-width: 2; fill: none; cursor: pointer; }
-    .playing-title-main { font-size: 16px; font-weight: 600; color: #000; outline: none; text-align: center; flex-grow: 1; }
+    /* 播放页收藏心：未收藏描边，收藏后实心，点击立即反馈 */
+    .playing-header .playing-fav-btn svg { width: 22px; height: 22px; fill: none; stroke: #c7c7cc; stroke-width: 2; }
+    .playing-header .playing-fav-btn.faved svg { fill: #111; stroke: #111; }
+    .playing-title-main { font-size: 16px; font-weight: 600; color: #000; outline: none; text-align: center; grid-column: 2; }
+    .playing-head-actions { justify-self: end; }
     
     .playing-cover-container { display: flex; justify-content: center; margin-bottom: 30px; }
     .playing-cover { width: 280px; height: 280px; border-radius: 24px; background-color: #e5e5ea; background-size: cover; background-position: center; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; justify-content: center; align-items: center; color: #fff; font-size: 14px; }
@@ -3591,6 +3622,9 @@
                 <div class="music-gd-subrow">
                     <div class="music-gd-sources" id="music-gd-sources"></div>
                     <button class="music-gd-back" id="music-gd-back" onclick="exitGdSearch()">我的音乐</button>
+                    <button class="music-gd-fav-filter" id="music-favorite-filter" onclick="toggleMusicFavoriteFilter()" aria-label="查看收藏">
+                        <span>收藏</span>
+                    </button>
                 </div>
                 <div class="music-gd-status" id="music-gd-status">GD 在线 · 输入关键词开始搜索</div>
                 <div class="music-gd-credit">Powered by GD音乐台(music.gdstudio.xyz) · 仅供学习</div>
@@ -3606,6 +3640,21 @@
                 <!-- 动态渲染歌曲 -->
             </div>
         </div>
+
+        <div class="music-now-bar empty" id="music-now-bar" onclick="openNowPlayingDetail()">
+            <div class="music-now-cover" id="music-now-cover">♪</div>
+            <div class="music-now-info">
+                <div class="music-now-kicker" id="music-now-kicker">播放器</div>
+                <div class="music-now-title" id="music-now-title">未在播放</div>
+                <div class="music-now-artist" id="music-now-artist">选择一首歌开始</div>
+            </div>
+            <button class="music-now-fav" id="music-now-fav" onclick="event.stopPropagation();toggleCurrentFavorite()" aria-label="收藏当前歌曲" style="display:none;">
+                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+            <button class="music-now-play" id="music-now-play" onclick="event.stopPropagation();toggleNowPlaying()" aria-label="播放或暂停" style="display:none;">
+                <svg id="music-now-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+        </div>
     </div>
 
     <!-- 播放详情界面 (图五) -->
@@ -3613,8 +3662,12 @@
         <div class="playing-header">
             <svg viewBox="0 0 24 24" onclick="document.getElementById('music-playing-screen').classList.remove('active')"><path d="M6 9l6 6 6-6"></path></svg>
             <div class="playing-title-main" contenteditable="false" ondblclick="this.contentEditable='true'; this.focus();" onblur="this.contentEditable='false'; saveMusicPlayingTitle(this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">Now playing</div>
-            <!-- 歌词功能绑定在此 -->
-            <svg viewBox="0 0 24 24" onclick="openPasteLyricsModal()" style="cursor: pointer; pointer-events: auto;"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <div class="playing-head-actions">
+                <button class="playing-fav-btn" id="playing-fav-btn" onclick="toggleCurrentFavorite()" aria-label="收藏当前歌曲">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+                <svg viewBox="0 0 24 24" onclick="openPasteLyricsModal()" style="cursor: pointer; pointer-events: auto;"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </div>
         </div>
         
         <div class="playing-cover-container">
@@ -3642,11 +3695,15 @@
         </div>
         
         <div class="playing-controls">
-            <svg viewBox="0 0 24 24"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+            <button class="music-skip-btn" id="music-prev-btn" onclick="playPreviousMusic()" aria-label="上一首">
+                <svg viewBox="0 0 24 24"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+            </button>
             <div class="playing-play-btn" id="music-play-btn">
                 <svg id="music-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </div>
-            <svg viewBox="0 0 24 24"><path d="M13 6v12l8.5-6-8.5-6zm-.5 6l-8.5 6V6l8.5 6z"/></svg>
+            <button class="music-skip-btn" id="music-next-btn" onclick="playNextMusic()" aria-label="下一首">
+                <svg viewBox="0 0 24 24"><path d="M13 6v12l8.5-6-8.5-6zm-.5 6l-8.5 6V6l8.5 6z"/></svg>
+            </button>
         </div>
     </div>
 </div>
@@ -5807,6 +5864,13 @@
     let gdCurrentSong = null;
     let gdCallbackSeq = 0;
     let gdCoverCache = {};
+    let musicFavoriteIds = safeParseJSON(localStorage.getItem('music_favorite_ids'), []);
+    if (!Array.isArray(musicFavoriteIds)) musicFavoriteIds = [];
+    let musicFavoriteOnline = safeParseJSON(localStorage.getItem('music_favorite_online'), {});
+    if (!musicFavoriteOnline || typeof musicFavoriteOnline !== 'object' || Array.isArray(musicFavoriteOnline)) musicFavoriteOnline = {};
+    let musicFavoriteMode = false;
+    let musicModeBeforeFavorites = false;
+    let nowBarSeq = 0;
 
     function gdJsonp(params, timeout = 15000, attempt = 0) {
         return new Promise((resolve, reject) => {
@@ -5865,7 +5929,9 @@
         if (!box) return;
         box.innerHTML = GD_SOURCES.map(item => `<button type="button" class="music-gd-source ${gdSource === item.value ? 'active' : ''}" data-gd-source="${item.value}" onclick="setGdSource('${item.value}')">${item.label}</button>`).join('');
         const back = document.getElementById('music-gd-back');
-        if (back) back.style.display = gdMode ? '' : 'none';
+        if (back) back.style.display = (gdMode || musicFavoriteMode) ? '' : 'none';
+        const favFilter = document.getElementById('music-favorite-filter');
+        if (favFilter) favFilter.classList.toggle('active', musicFavoriteMode);
     }
 
     function setGdSource(source) {
@@ -5882,6 +5948,7 @@
 
     function exitGdSearch() {
         gdMode = false;
+        musicFavoriteMode = false;
         gdSearchSeq++;
         const back = document.getElementById('music-gd-back');
         if (back) back.style.display = 'none';
@@ -5926,6 +5993,7 @@
                     <div class="music-gd-title">${escapeHtml(song.title)}</div>
                     <div class="music-gd-sub">${escapeHtml(song.artist)}${escapeHtml(album)}</div>
                 </div>
+                <button class="music-fav-btn ${isMusicFavorite(song) ? 'faved' : ''}" data-fav-key="${escapeHtml(song.localId)}" onclick="event.stopPropagation();toggleMusicFavorite('${song.localId}')" aria-label="${isMusicFavorite(song) ? '取消收藏' : '收藏'}">${musicHeartMarkup()}</button>
                 <div class="music-gd-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
             `;
             container.appendChild(item);
@@ -5942,7 +6010,7 @@
     }
 
     function updateGdCoverDom() {
-        document.querySelectorAll('.music-gd-cover').forEach(el => {
+        document.querySelectorAll('.music-gd-cover[data-gd-key]').forEach(el => {
             const song = gdResults.find(s => s.localId === el.dataset.gdKey);
             if (song && song.coverUrl) {
                 el.style.backgroundImage = `url("${song.coverUrl}")`;
@@ -5952,6 +6020,9 @@
                 el.classList.remove('has-cover');
                 el.innerText = '♪';
             }
+            if (song && song.coverUrl) {
+                updateFavoriteOnlineCover(song);
+            }
             if (song && song.coverUrl && currentPlayingSongId === song.localId) {
                 const playingCover = document.getElementById('playing-cover');
                 if (playingCover && document.getElementById('music-playing-screen').classList.contains('active')) {
@@ -5959,8 +6030,10 @@
                     playingCover.innerText = '';
                     updateMediaSession(song.localId);
                 }
+                updateNowPlayingBar();
             }
         });
+        if (musicFavoriteMode) { renderFavoriteSongs(); updateNowPlayingBar(); }
     }
 
     async function loadGdCovers(songs) {
@@ -5979,6 +6052,7 @@
                         else if (coverUrl.startsWith('http://')) coverUrl = 'https://' + coverUrl.slice(7);
                         song.coverUrl = coverUrl;
                         gdCoverCache[cacheKey] = coverUrl;
+                        updateFavoriteOnlineCover(song);
                     }
                 } catch (e) { /* 封面失败不影响播放 */ }
             }
@@ -6004,6 +6078,8 @@
             gdResults = [];
             gdPage = 1;
             gdMode = true;
+            musicFavoriteMode = false;
+            musicModeBeforeFavorites = false;
         }
         const btn = document.getElementById('music-gd-btn');
         if (btn) { btn.disabled = true; btn.innerText = '搜索中'; }
@@ -6052,8 +6128,278 @@
     function findMusicSong(songId) {
         return musicList.find(s => s.id === songId)
             || gdResults.find(s => s.localId === songId)
-            || (gdCurrentSong && gdCurrentSong.localId === songId ? gdCurrentSong : null);
+            || (gdCurrentSong && gdCurrentSong.localId === songId ? gdCurrentSong : null)
+            || Object.values(musicFavoriteOnline).find(s => s.localId === songId)
+            || null;
     }
+
+    function musicSongKey(song) {
+        return song ? (song.localId || song.id || '') : '';
+    }
+
+    function musicHeartMarkup() {
+        return '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+    }
+
+    function isMusicFavorite(songOrKey) {
+        const key = typeof songOrKey === 'string' ? songOrKey : musicSongKey(songOrKey);
+        return !!key && musicFavoriteIds.includes(key);
+    }
+
+    function saveMusicFavorites() {
+        localStorage.setItem('music_favorite_ids', JSON.stringify(musicFavoriteIds));
+        localStorage.setItem('music_favorite_online', JSON.stringify(musicFavoriteOnline));
+    }
+
+    function cacheOnlineFavorite(song) {
+        if (!song || !song.online) return;
+        const key = musicSongKey(song);
+        musicFavoriteOnline[key] = {
+            online: true,
+            localId: key,
+            id: song.id,
+            title: song.title,
+            artist: song.artist,
+            album: song.album || '',
+            source: song.source,
+            picId: song.picId || '',
+            lyricId: song.lyricId || song.id,
+            coverUrl: song.coverUrl || '',
+            lyrics: null
+        };
+    }
+
+    function updateFavoriteOnlineCover(song) {
+        if (!song || !song.online) return;
+        const key = musicSongKey(song);
+        if (!musicFavoriteOnline[key]) return;
+        if (song.coverUrl && musicFavoriteOnline[key].coverUrl !== song.coverUrl) {
+            musicFavoriteOnline[key].coverUrl = song.coverUrl;
+            saveMusicFavorites();
+        }
+    }
+
+    function refreshMusicFavoriteButtons() {
+        document.querySelectorAll('[data-fav-key]').forEach(btn => {
+            const fav = isMusicFavorite(btn.dataset.favKey);
+            btn.classList.toggle('faved', fav);
+            btn.setAttribute('aria-label', fav ? '取消收藏' : '收藏');
+        });
+    }
+
+    function updatePlayingFavoriteButton() {
+        const btn = document.getElementById('playing-fav-btn');
+        if (!btn) return;
+        const song = findMusicSong(currentPlayingSongId);
+        const fav = !!song && isMusicFavorite(song);
+        btn.classList.toggle('faved', fav);
+        btn.setAttribute('aria-label', fav ? '取消收藏' : '收藏');
+    }
+
+    function updateNowPlayingBar() {
+        const seq = ++nowBarSeq;
+        const bar = document.getElementById('music-now-bar');
+        if (!bar) return;
+        const song = findMusicSong(currentPlayingSongId);
+        const coverEl = document.getElementById('music-now-cover');
+        const titleEl = document.getElementById('music-now-title');
+        const artistEl = document.getElementById('music-now-artist');
+        const favBtn = document.getElementById('music-now-fav');
+        const playBtn = document.getElementById('music-now-play');
+        if (!song) {
+            bar.classList.add('empty');
+            if (document.getElementById('music-now-kicker')) document.getElementById('music-now-kicker').innerText = '播放器';
+            if (titleEl) titleEl.innerText = '未在播放';
+            if (artistEl) artistEl.innerText = '选择一首歌开始';
+            if (coverEl) { coverEl.style.backgroundImage = 'none'; coverEl.innerText = '♪'; }
+            if (favBtn) favBtn.style.display = 'none';
+            if (playBtn) playBtn.style.display = 'none';
+            return;
+        }
+        bar.classList.remove('empty');
+        if (document.getElementById('music-now-kicker')) document.getElementById('music-now-kicker').innerText = '正在播放';
+        if (titleEl) titleEl.innerText = song.title || '未命名歌曲';
+        if (artistEl) artistEl.innerText = song.artist || '未知歌手';
+        if (favBtn) { favBtn.style.display = 'flex'; favBtn.classList.toggle('faved', isMusicFavorite(song)); }
+        if (playBtn) playBtn.style.display = 'flex';
+        const icon = document.getElementById('music-now-play-icon');
+        if (icon) icon.innerHTML = (currentAudio && !currentAudio.paused)
+            ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+            : '<path d="M8 5v14l11-7z"/>';
+        const applyCover = (cover) => {
+            if (seq !== nowBarSeq || !coverEl) return;
+            if (cover) {
+                coverEl.style.backgroundImage = `url("${cover}")`;
+                coverEl.innerText = '';
+            } else {
+                coverEl.style.backgroundImage = 'none';
+                coverEl.innerText = '♪';
+            }
+        };
+        if (song.online) {
+            applyCover(song.coverUrl || '');
+        } else {
+            getImageFromDB(`music_cover_${song.id}`).then(cover => applyCover(cover || '')).catch(() => applyCover(''));
+        }
+    }
+
+    function toggleMusicFavorite(songId) {
+        const song = findMusicSong(songId);
+        if (!song) return;
+        const key = musicSongKey(song);
+        if (!key) return;
+        const idx = musicFavoriteIds.indexOf(key);
+        if (idx >= 0) {
+            musicFavoriteIds.splice(idx, 1);
+            if (song.online) delete musicFavoriteOnline[key];
+        } else {
+            musicFavoriteIds.unshift(key);
+            if (song.online) cacheOnlineFavorite(song);
+        }
+        saveMusicFavorites();
+        refreshMusicFavoriteButtons();
+        updatePlayingFavoriteButton();
+        updateNowPlayingBar();
+        if (musicFavoriteMode) renderMusicAppData();
+    }
+
+    function toggleCurrentFavorite() {
+        if (!currentPlayingSongId) return;
+        toggleMusicFavorite(currentPlayingSongId);
+    }
+
+    function getFavoriteSongs() {
+        const live = new Map();
+        musicList.forEach(song => live.set(String(song.id), song));
+        gdResults.forEach(song => live.set(musicSongKey(song), song));
+        if (gdCurrentSong) live.set(musicSongKey(gdCurrentSong), gdCurrentSong);
+        Object.values(musicFavoriteOnline).forEach(song => {
+            const key = musicSongKey(song);
+            if (!live.has(key)) live.set(key, song);
+        });
+        return musicFavoriteIds.map(key => live.get(key)).filter(Boolean);
+    }
+
+    async function renderFavoriteSongs(container) {
+        const songs = getFavoriteSongs();
+        if (!songs.length) {
+            container.innerHTML = '<div class="music-gd-empty"><strong style="color:#222;">还没有收藏歌曲</strong><br>点歌曲右侧的爱心，收藏会保存在这台设备上。</div>';
+            return;
+        }
+        container.innerHTML = '';
+        for (const song of songs) {
+            let cover = '';
+            if (song.online) {
+                cover = song.coverUrl || '';
+            } else {
+                cover = await getImageFromDB(`music_cover_${song.id}`) || '';
+            }
+            const key = musicSongKey(song);
+            const item = document.createElement('div');
+            item.className = 'music-gd-item';
+            item.onclick = () => openMusicSong(key);
+            item.innerHTML = `
+                <div class="music-gd-cover ${cover ? 'has-cover' : ''}" style="${cover ? `background-image:url("${cover}")` : ''}">${cover ? '' : '♪'}</div>
+                <div class="music-gd-info">
+                    <div class="music-gd-title">${escapeHtml(song.title || '未命名歌曲')}</div>
+                    <div class="music-gd-sub">${escapeHtml(song.artist || '未知歌手')}${song.album ? escapeHtml(' · ' + song.album) : ''}</div>
+                </div>
+                <button class="music-fav-btn faved" data-fav-key="${escapeHtml(key)}" onclick="event.stopPropagation();toggleMusicFavorite('${escapeHtml(key)}')" aria-label="取消收藏">${musicHeartMarkup()}</button>
+                <div class="music-gd-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            `;
+            container.appendChild(item);
+        }
+        refreshMusicFavoriteButtons();
+    }
+
+    function toggleMusicFavoriteFilter() {
+        musicFavoriteMode = !musicFavoriteMode;
+        if (musicFavoriteMode) {
+            musicModeBeforeFavorites = gdMode;
+        } else {
+            gdMode = musicModeBeforeFavorites;
+        }
+        renderGdSources();
+        updateGdStatus(musicFavoriteMode
+            ? (getFavoriteSongs().length ? `我的收藏 · ${getFavoriteSongs().length} 首` : '还没有收藏歌曲')
+            : (gdMode ? '已回到在线搜索结果' : '已回到我的音乐'));
+        renderMusicAppData();
+        updateNowPlayingBar();
+    }
+
+    function openMusicSong(songId) {
+        const song = findMusicSong(songId);
+        if (!song) return;
+        if (song.online) playGdSong(songId);
+        else openPlayingScreen(songId);
+    }
+
+    function openNowPlayingDetail() {
+        if (!currentPlayingSongId) return;
+        const song = findMusicSong(currentPlayingSongId);
+        if (!song) return;
+        if (song.online) {
+            if (currentAudio) {
+                document.getElementById('music-playing-screen').classList.add('active');
+                setMusicPlayIcon(!currentAudio.paused);
+                updatePlayingFavoriteButton();
+                updateNowPlayingBar();
+            } else {
+                playGdSong(song.localId);
+            }
+        } else {
+            openPlayingScreen(song.id);
+        }
+    }
+
+    async function toggleNowPlaying() {
+        const song = findMusicSong(currentPlayingSongId);
+        if (!song) return;
+        if (!currentAudio) {
+            if (song.online) await playGdSong(song.localId);
+            else await openPlayingScreen(song.id);
+            return;
+        }
+        try {
+            if (currentAudio.paused) await currentAudio.play();
+            else currentAudio.pause();
+        } catch (e) {}
+        setMusicPlayIcon(currentAudio && !currentAudio.paused);
+        if ('mediaSession' in navigator) navigator.mediaSession.playbackState = (currentAudio && !currentAudio.paused) ? 'playing' : 'paused';
+        updateNowPlayingBar();
+    }
+
+    function getCurrentMusicPool() {
+        const current = findMusicSong(currentPlayingSongId);
+        if (!current) return [];
+        if (musicFavoriteMode) {
+            const favs = getFavoriteSongs();
+            if (favs.length) return favs;
+        }
+        if (current.online) {
+            if (gdResults.length) return gdResults;
+            const favs = getFavoriteSongs();
+            if (favs.length > 1) return favs;
+            return [current];
+        }
+        const pool = musicList.slice();
+        if (!pool.some(s => s.id === current.id)) pool.push(current);
+        return pool;
+    }
+
+    function playAdjacentMusic(delta) {
+        const pool = getCurrentMusicPool();
+        if (!pool.length) return;
+        let idx = pool.findIndex(s => musicSongKey(s) === currentPlayingSongId);
+        if (idx < 0) idx = 0;
+        const next = pool[(idx + delta + pool.length) % pool.length];
+        if (!next) return;
+        if (next.online) playGdSong(next.localId);
+        else openPlayingScreen(next.id, true);
+    }
+
+    function playPreviousMusic() { playAdjacentMusic(-1); }
+    function playNextMusic() { playAdjacentMusic(1); }
 
     function setMusicPlayIcon(isPlaying) {
         const icon = document.getElementById('music-play-icon');
@@ -6090,6 +6436,8 @@
         if (currentPlayingSongId === localId && currentAudio) {
             document.getElementById('music-playing-screen').classList.add('active');
             setMusicPlayIcon(!currentAudio.paused);
+            updatePlayingFavoriteButton();
+            updateNowPlayingBar();
             return;
         }
         currentPlayingSongId = localId;
@@ -6109,6 +6457,8 @@
         document.getElementById('music-time-total').innerText = '00:00';
         document.getElementById('music-playing-screen').classList.add('active');
         setMusicPlayIcon(false);
+        updatePlayingFavoriteButton();
+        updateNowPlayingBar();
         try {
             const urlData = await gdGetSongUrl(song);
             const player = document.getElementById('global-audio-player');
@@ -6122,11 +6472,13 @@
                 player.addEventListener('timeupdate', updateMusicProgress);
                 player.addEventListener('ended', () => {
                     setMusicPlayIcon(false);
+                    updateNowPlayingBar();
                     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
                 });
             }
             await player.play();
             setMusicPlayIcon(true);
+            updateNowPlayingBar();
             if (lyricsBox) lyricsBox.innerHTML = '<div style="color:#aaa;font-size:14px;">正在获取歌词…</div>';
             gdFetchLyrics(song).then(() => {
                 if (currentPlayingSongId === localId) renderLyrics(song.lyrics || [], '这首歌暂无歌词');
@@ -6135,6 +6487,7 @@
         } catch (e) {
             currentAudio = null;
             setMusicPlayIcon(false);
+            updateNowPlayingBar();
             if (lyricsBox) lyricsBox.innerHTML = '<div style="color:#aaa;font-size:14px;line-height:1.8;">音频获取失败<br>可能受版权、源站或网络限制，换一首试试。</div>';
             updateMediaSession(localId);
         }
@@ -6160,6 +6513,7 @@
         openScreen('music-app-screen');
         document.getElementById('music-playing-screen').classList.remove('active');
         gdMode = false;
+        musicFavoriteMode = false;
         gdSearchSeq++;
         renderGdSources();
         updateGdStatus('GD 在线 · 输入关键词开始搜索');
@@ -6170,6 +6524,7 @@
         if(savedViewAll) document.querySelector('.music-card-viewall').innerText = savedViewAll;
 
         await renderMusicAppData();
+        updateNowPlayingBar();
     }
 
     function saveMusicMainTitle(val) {
@@ -6189,7 +6544,7 @@
 
     async function renderMusicAppData() {
         const decoContainer = document.getElementById('music-decorations-container');
-        if (decoContainer) decoContainer.style.display = gdMode ? 'none' : 'flex';
+        if (decoContainer) decoContainer.style.display = (gdMode || musicFavoriteMode) ? 'none' : 'flex';
         decoContainer.innerHTML = '';
         for (let i = 0; i < musicDecorations.length; i++) {
             const d = musicDecorations[i];
@@ -6206,8 +6561,14 @@
 
         const songContainer = document.getElementById('music-song-list-container');
         songContainer.innerHTML = '';
+        if (musicFavoriteMode) {
+            await renderFavoriteSongs(songContainer);
+            updateNowPlayingBar();
+            return;
+        }
         if (gdMode) {
             await renderGdResults(songContainer);
+            updateNowPlayingBar();
             return;
         }
         if (musicList.length === 0) {
@@ -6228,10 +6589,12 @@
                         <div class="music-song-title" contenteditable="false" ondblclick="event.stopPropagation(); this.contentEditable='true'; this.focus();" onblur="this.contentEditable='false'; saveSongTitle('${song.id}', this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">${song.title}</div>
                         <div class="music-song-artist" contenteditable="false" ondblclick="event.stopPropagation(); this.contentEditable='true'; this.focus();" onblur="this.contentEditable='false'; saveSongArtist('${song.id}', this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">${song.artist || '未知歌手'}</div>
                     </div>
+                    <button class="music-fav-btn ${isMusicFavorite(song) ? 'faved' : ''}" data-fav-key="${escapeHtml(song.id)}" onclick="event.stopPropagation();toggleMusicFavorite('${song.id}')" aria-label="${isMusicFavorite(song) ? '取消收藏' : '收藏'}">${musicHeartMarkup()}</button>
                 </div>
             `;
             songContainer.appendChild(wrapper);
         }
+        updateNowPlayingBar();
     }
 
     let startTouchX = 0;
@@ -6304,10 +6667,17 @@
             localStorage.setItem('music_list', JSON.stringify(musicList));
             deleteImageFromDB(`music_audio_${songId}`);
             deleteImageFromDB(`music_cover_${songId}`);
+            if (musicFavoriteIds.includes(songId)) {
+                musicFavoriteIds = musicFavoriteIds.filter(id => id !== songId);
+                saveMusicFavorites();
+                refreshMusicFavoriteButtons();
+            }
             if (currentPlayingSongId === songId) {
                 if (currentAudio) { currentAudio.pause(); currentAudio = null; }
                 document.getElementById('music-playing-screen').classList.remove('active');
                 currentPlayingSongId = null;
+                updatePlayingFavoriteButton();
+                updateNowPlayingBar();
             }
             renderMusicAppData();
         }
@@ -6367,6 +6737,7 @@
         if (currentPlayingSongId === songId) {
             document.getElementById('playing-title').innerText = newTitle;
             updateMediaSession(songId);
+            updateNowPlayingBar();
         }
         renderMusicAppData();
     }
@@ -6378,6 +6749,7 @@
         if (currentPlayingSongId === songId) {
             document.getElementById('playing-artist').innerText = newArtist;
             updateMediaSession(songId);
+            updateNowPlayingBar();
         }
         renderMusicAppData();
     }
@@ -6521,10 +6893,10 @@
 
         // 绑定控制中心的操作
         navigator.mediaSession.setActionHandler('play', () => {
-            if (currentAudio) { currentAudio.play(); document.getElementById('music-play-icon').innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'; }
+            if (currentAudio) { currentAudio.play(); document.getElementById('music-play-icon').innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'; updateNowPlayingBar(); }
         });
         navigator.mediaSession.setActionHandler('pause', () => {
-            if (currentAudio) { currentAudio.pause(); document.getElementById('music-play-icon').innerHTML = '<path d="M8 5v14l11-7z"/>'; }
+            if (currentAudio) { currentAudio.pause(); document.getElementById('music-play-icon').innerHTML = '<path d="M8 5v14l11-7z"/>'; updateNowPlayingBar(); }
         });
         
         navigator.mediaSession.setActionHandler('seekbackward', () => {
@@ -6535,7 +6907,7 @@
         });
     }
 
-    async function openPlayingScreen(songId) {
+    async function openPlayingScreen(songId, autoplay = false) {
         const isSameSong = currentPlayingSongId === songId;
         currentPlayingSongId = songId;
         const song = musicList.find(s => s.id === songId);
@@ -6558,11 +6930,15 @@
                 player.src = URL.createObjectURL(audioBlob);
                 currentAudio = player;
                 
-                currentAudio.addEventListener('timeupdate', updateMusicProgress);
-                currentAudio.addEventListener('ended', () => { 
-                    document.getElementById('music-play-icon').innerHTML = '<path d="M8 5v14l11-7z"/>'; 
-                    if('mediaSession' in navigator) navigator.mediaSession.playbackState = "none";
-                });
+                if (!player.dataset.localEvents) {
+                    player.dataset.localEvents = '1';
+                    player.addEventListener('timeupdate', updateMusicProgress);
+                    player.addEventListener('ended', () => { 
+                        document.getElementById('music-play-icon').innerHTML = '<path d="M8 5v14l11-7z"/>'; 
+                        updateNowPlayingBar();
+                        if('mediaSession' in navigator) navigator.mediaSession.playbackState = "none";
+                    });
+                }
             } else {
                 currentAudio = null;
                 alert("未找到该歌曲的音频文件");
@@ -6582,10 +6958,20 @@
             }
         }
         
+        document.getElementById('music-playing-screen').classList.add('active');
+        if (autoplay && currentAudio) {
+            try {
+                await currentAudio.play();
+                setMusicPlayIcon(true);
+                if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+            } catch (e) {
+                setMusicPlayIcon(false);
+            }
+        }
         // 更新控制中心
         updateMediaSession(songId);
-        
-        document.getElementById('music-playing-screen').classList.add('active');
+        updatePlayingFavoriteButton();
+        updateNowPlayingBar();
     }
 
     function renderLyrics(lyrics, emptyHint) {
@@ -6613,6 +6999,7 @@
             document.getElementById('playing-cover').style.backgroundImage = `url(${event.target.result})`;
             document.getElementById('playing-cover').innerText = '';
             renderMusicAppData();
+            updateNowPlayingBar();
             updateMediaSession(currentPlayingSongId);
         };
         reader.readAsDataURL(file);
@@ -6626,8 +7013,10 @@
         if(song) {
             song.title = val;
             if (!song.online) localStorage.setItem('music_list', JSON.stringify(musicList));
+            if (song.online && isMusicFavorite(song)) cacheOnlineFavorite(song);
             renderMusicAppData();
             updateMediaSession(currentPlayingSongId);
+            updateNowPlayingBar();
         }
     }
 
@@ -6638,24 +7027,14 @@
         if(song) {
             song.artist = val;
             if (!song.online) localStorage.setItem('music_list', JSON.stringify(musicList));
+            if (song.online && isMusicFavorite(song)) cacheOnlineFavorite(song);
             renderMusicAppData();
             updateMediaSession(currentPlayingSongId);
+            updateNowPlayingBar();
         }
     }
 
-    document.getElementById('music-play-btn').addEventListener('click', () => {
-        if(!currentAudio) { alert(currentPlayingSongId && currentPlayingSongId.startsWith('gd_') ? "在线音频正在加载，请稍等" : "请先上传MP3音频！"); return; }
-        const icon = document.getElementById('music-play-icon');
-        if(currentAudio.paused) {
-            currentAudio.play();
-            icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-            if('mediaSession' in navigator) navigator.mediaSession.playbackState = "playing";
-        } else {
-            currentAudio.pause();
-            icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-            if('mediaSession' in navigator) navigator.mediaSession.playbackState = "paused";
-        }
-    });
+    document.getElementById('music-play-btn').addEventListener('click', toggleNowPlaying);
 
     function handleSeekStart(e) {
         if (!currentAudio || isNaN(currentAudio.duration)) return;
@@ -6765,14 +7144,20 @@
     }
     document.getElementById('settings-avatar-upload').addEventListener('change', async function(e) {
         const file = e.target.files[0]; if(!file) return;
+        const input = this;
         const reader = new FileReader();
         reader.onload = async function(event) {
             const base64Data = event.target.result;
+            const avatar = document.getElementById('settings-avatar');
+            if (!avatar) return;
+            avatar.style.backgroundImage = `url(${base64Data})`;
+            avatar.style.backgroundColor = 'transparent';
+            avatar.innerText = '';
             await saveImageToDB('settings_account_avatar', base64Data);
-            document.getElementById('settings-avatar').style.backgroundImage = `url(${base64Data})`;
-            document.getElementById('settings-avatar').style.backgroundColor = 'transparent';
         };
-        reader.readAsDataURL(file); this.value = '';
+        reader.onerror = function() { input.value = ''; };
+        reader.readAsDataURL(file);
+        input.value = '';
     });
     function toggleFullscreenMode() {
         const el = document.getElementById('toggle-fullscreen');
@@ -7418,7 +7803,10 @@
         activeUserPersonaId = userPersonas[0].id; localStorage.setItem('active_user_persona_id', activeUserPersonaId);
     }
     
+    let xyProfileRenderSeq = 0;
+
     async function renderXunyanProfile() {
+        const seq = ++xyProfileRenderSeq;
         const p = userPersonas.find(x => x.id === activeUserPersonaId); if (!p) return;
         document.querySelector('#xunyan-screen [data-key="xy_name"]').innerHTML = p.remark || p.name || '未命名';
         const profileSig = (p.signature || '').replace(/<br\s*\/?>/gi, ' ').trim();
@@ -7428,6 +7816,7 @@
         document.querySelector('#xunyan-screen [data-key="xy_following"]').innerHTML = p.following || '0';
         const avatarEl = document.getElementById('xy-avatar');
         const savedImg = await getImageFromDB(`user_avatar_${p.id}`);
+        if (seq !== xyProfileRenderSeq || activeUserPersonaId !== p.id) return;
         if (savedImg) { avatarEl.style.backgroundImage = `url(${savedImg})`; }
         else { avatarEl.style.backgroundImage = 'none'; }
     }
@@ -7459,7 +7848,7 @@
             for (let i = 0; i < userPersonas.length; i++) {
                 const p = userPersonas[i]; const displayName = p.remark || p.name || '未命名'; const initial = displayName.charAt(0);
                 const div = document.createElement('div'); div.className = 'cl-item';
-                div.onclick = (e) => { e.preventDefault(); e.stopPropagation(); activeUserPersonaId = p.id; localStorage.setItem('active_user_persona_id', p.id); openUserPersonaEdit(p.id); };
+                div.onclick = (e) => { e.preventDefault(); e.stopPropagation(); activeUserPersonaId = p.id; localStorage.setItem('active_user_persona_id', p.id); renderBlogPage(); renderXunyanMessages(); openUserPersonaEdit(p.id); };
                 let avatarStyle = ''; const savedImg = await getImageFromDB(`user_avatar_${p.id}`); if (savedImg) avatarStyle = `background-image: url(${savedImg}); color: transparent;`;
                 const isApplied = p.id === activeUserPersonaId;
                 div.innerHTML = `<div class="cl-avatar" style="${avatarStyle}">${savedImg ? '' : initial}</div><div class="cl-info"><div class="cl-remark">${displayName} ${isApplied ? '<span style="font-size:12px; color:#007aff; margin-left:6px;">(当前展示)</span>' : ''}</div><div class="cl-sub">↗ ${p.identity || '无身份'}</div></div>`;
@@ -7517,13 +7906,22 @@
             userPersonas.push({ id, remark, name, gender, identity, signature, bio, posts: '0', followers: '0', following: '0', relations: [] }); activeUserPersonaId = id; localStorage.setItem('active_user_persona_id', id);
         } else { const index = userPersonas.findIndex(x => x.id === id); if (index > -1) { userPersonas[index] = { ...userPersonas[index], remark, name, gender, identity, signature, bio }; } }
         localStorage.setItem('user_personas', JSON.stringify(userPersonas)); alert("保存成功！"); closeScreen('user-persona-edit-screen'); renderUserPersonaList(); if(activeUserPersonaId === id) renderBlogPage();
+        renderXunyanProfile(); renderXunyanMessages();
     }
     async function deleteUserPersona() {
         if (!currentUserEditId) return; if (userPersonas.length <= 1) { alert("至少需要保留一个人设哦！"); return; }
         if (confirm("确定要删除该用户人设吗？")) {
+            const deletedPersonaId = currentUserEditId;
             userPersonas = userPersonas.filter(x => x.id !== currentUserEditId); localStorage.setItem('user_personas', JSON.stringify(userPersonas)); await deleteImageFromDB(`user_avatar_${currentUserEditId}`);
             if (activeUserPersonaId === currentUserEditId) { activeUserPersonaId = userPersonas[0].id; localStorage.setItem('active_user_persona_id', activeUserPersonaId); }
+            // 被删除 user 名下的 Char 归到当前 user，避免从列表消失且无法找回
+            contacts.forEach(c => {
+                if (getCharBoundPersonaId(c.id) === deletedPersonaId && activeUserPersonaId) {
+                    localStorage.setItem(`chat_user_persona_${c.id}`, activeUserPersonaId);
+                }
+            });
             closeScreen('user-persona-edit-screen'); renderUserPersonaList(); renderBlogPage();
+            renderXunyanProfile(); renderXunyanMessages();
         }
     }
     function openUserRelationModal() { openRelationModalBase('user'); }
@@ -7531,25 +7929,74 @@
     let selectedBoutIds = safeParseJSON(localStorage.getItem('xy_selected_chars'), []);
     function openBout() {
         const container = document.getElementById('bout-list-container'); container.innerHTML = '';
-        if (contacts.length === 0) { container.innerHTML = '<div style="text-align:center; padding: 20px; color: #999;">暂无已上传的人设</div>'; } 
+        const p = userPersonas.find(x => x.id === activeUserPersonaId);
+        const titleEl = document.querySelector('#bout-modal .modal-title');
+        if (titleEl) titleEl.innerText = `添加到「${p ? (p.remark || p.name || '当前 user') : '当前 user'}」的聊天列表`;
+        const availableContacts = contacts.filter(c => {
+            const bound = getCharBoundPersonaId(c.id);
+            return !bound || bound === activeUserPersonaId;
+        });
+        if (availableContacts.length === 0) { container.innerHTML = '<div style="text-align:center; padding: 20px; color: #999;">当前 user 没有可添加的 Char</div>'; }
         else {
-            contacts.forEach(c => {
+            availableContacts.forEach(c => {
                 const displayName = c.remark || c.name || '未命名'; const div = document.createElement('div'); div.className = `bout-list-item ${selectedBoutIds.includes(c.id) ? 'selected' : ''}`;
                 div.innerHTML = `<span class="modal-item-name">${displayName}</span><div class="bout-check"></div>`;
-                div.onclick = function() { if (selectedBoutIds.includes(c.id)) { selectedBoutIds = selectedBoutIds.filter(id => id !== c.id); this.classList.remove('selected'); } else { selectedBoutIds.push(c.id); this.classList.add('selected'); } };
+                div.onclick = function() { if (selectedBoutIds.includes(c.id)) { selectedBoutIds = selectedBoutIds.filter(id => id !== c.id); localStorage.removeItem(`chat_user_persona_${c.id}`); this.classList.remove('selected'); } else { selectedBoutIds.push(c.id); this.classList.add('selected'); } };
                 container.appendChild(div);
             });
         }
         document.getElementById('bout-modal').classList.add('active');
     }
     function closeBoutModal() { document.getElementById('bout-modal').classList.remove('active'); }
-    function confirmBout() { localStorage.setItem('xy_selected_chars', JSON.stringify(selectedBoutIds)); closeBoutModal(); renderXunyanMessages(); }
+    function confirmBout() { bindSelectedCharsToActivePersona(); localStorage.setItem('xy_selected_chars', JSON.stringify(selectedBoutIds)); closeBoutModal(); renderXunyanMessages(); }
+
+    function getCharBoundPersonaId(charId) {
+        return localStorage.getItem(`chat_user_persona_${charId}`) || '';
+    }
+
+    function repairOrphanedChatPersonaBindings() {
+        contacts.forEach(c => {
+            const bound = localStorage.getItem(`chat_user_persona_${c.id}`);
+            if (bound && !userPersonas.some(p => p.id === bound)) {
+                if (activeUserPersonaId) localStorage.setItem(`chat_user_persona_${c.id}`, activeUserPersonaId);
+                else localStorage.removeItem(`chat_user_persona_${c.id}`);
+            }
+        });
+    }
+
+    function ensureChatPersonaBindings() {
+        if (localStorage.getItem('chat_persona_filter_migrated_v1')) return;
+        const existing = selectedBoutIds.filter(id => contacts.some(c => c.id === id));
+        if (!existing.length) return;
+        existing.forEach(id => {
+            if (!getCharBoundPersonaId(id) && activeUserPersonaId) {
+                localStorage.setItem(`chat_user_persona_${id}`, activeUserPersonaId);
+            }
+        });
+        localStorage.setItem('chat_persona_filter_migrated_v1', '1');
+    }
+
+    function bindSelectedCharsToActivePersona() {
+        if (!activeUserPersonaId) return;
+        selectedBoutIds.forEach(id => {
+            if (contacts.some(c => c.id === id) && !getCharBoundPersonaId(id)) {
+                localStorage.setItem(`chat_user_persona_${id}`, activeUserPersonaId);
+            }
+        });
+    }
+
+    let xyMessagesRenderSeq = 0;
 
     async function renderXunyanMessages() {
+        const seq = ++xyMessagesRenderSeq;
         const container = document.getElementById('xy-msg-list'); container.innerHTML = '';
         const pinnedIds = safeParseJSON(localStorage.getItem('chat_pinned_ids'), []);
-        const validIds = selectedBoutIds.filter(id => contacts.some(c => c.id === id));
-        if(validIds.length !== selectedBoutIds.length) { selectedBoutIds = validIds; localStorage.setItem('xy_selected_chars', JSON.stringify(selectedBoutIds)); }
+        repairOrphanedChatPersonaBindings();
+        ensureChatPersonaBindings();
+        const existingBoutIds = selectedBoutIds.filter(id => contacts.some(c => c.id === id));
+        if(existingBoutIds.length !== selectedBoutIds.length) { selectedBoutIds = existingBoutIds; localStorage.setItem('xy_selected_chars', JSON.stringify(selectedBoutIds)); }
+        // 只展示与当前 user 人设绑定的 Char
+        const validIds = existingBoutIds.filter(id => getCharBoundPersonaId(id) === activeUserPersonaId);
         const sortedList = validIds.map(id => {
             const char = contacts.find(c => c.id === id); const history = safeParseJSON(localStorage.getItem(`chat_history_${id}`), []); const lastTime = history.length > 0 ? history[history.length - 1].time : 0;
             return { char, lastTime, isPinned: pinnedIds.includes(id) };
@@ -7574,6 +8021,7 @@
             if (c) {
                 const displayName = c.remark || c.name || '未命名'; let avatarStyle = '';
                 const savedImg = await getImageFromDB(`contact_avatar_${c.id}`);
+                if (seq !== xyMessagesRenderSeq) return;
                 if (savedImg) avatarStyle = `background-image: url(${savedImg});`; else avatarStyle = `background-color:#a4b4e0; color:#fff; display:flex; justify-content:center; align-items:center; font-weight:bold; font-size:20px;`;
                 const initial = displayName.charAt(0); let timeDisplay = "";
                 if (item.lastTime > 0) { timeDisplay = new Date(item.lastTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); }
@@ -7581,6 +8029,10 @@
                 div.innerHTML = `<div class="xy-msg-avatar" style="${avatarStyle}">${savedImg ? '' : initial}</div><div class="xy-msg-info"><div class="xy-msg-name">${displayName} ${item.isPinned ? '<span class="pin-badge">置顶</span>' : ''}</div></div><div class="xy-msg-meta"><div class="xy-msg-time">${timeDisplay}</div></div>`;
                 container.appendChild(div);
             }
+        }
+        if (seq !== xyMessagesRenderSeq) return;
+        if (container.children.length === 0) {
+            container.innerHTML = '<div class="xy-msg-empty">当前 user 还没有绑定的 Char</div>';
         }
     }
 
@@ -8744,18 +9196,113 @@
         let chatUserPersonaId = localStorage.getItem(`chat_user_persona_${currentChatCharId}`) || activeUserPersonaId;
         const activeP = userPersonas.find(p => p.id === chatUserPersonaId);
         
-        let systemPrompt = localStorage.getItem('global_system_prompt') || "你是一个真实的聊天对象。";
         const charName = char.remark || char.name || '未命名';
-        const builtInPrompt = `【🚨 绝对遵守的最高优先级指令（最高优先级） 🚨】
-你是一个真实的聊天对象，绝不是AI助手。
-当前时间：${new Date().toLocaleString()}。请根据当前时间调整回复语气（例如深夜应该表现出困倦或在睡觉）。
-【去AI味与真实感】彻底摒弃“我能理解你的感受”“作为一个AI”等机械套话。你的回复必须口语化、接地气，允许有情绪、废话、停顿、错字。像真人一样聊天。
-【输出格式警告】绝对不能输出一整段长篇大论！必须把你的回复拆成多条独立的短消息，模拟人类打字。在自然停顿、呼吸节奏处进行切分。每次回复必须包含 1~${charMsgLimit} 条独立的消息（允许大段文字，但必须分条），格式严格如下：
-[char的消息：第一句话]
-[char的消息：第二句话]
-【语音与表情包】
-- 你可以在回复中发送语音。格式为 \`[语音] 语音内容...\`。
-- 你可以在回复中发送表情包。你可以使用列表中的表情包，格式为 \`[表情:意义]\` 或直接输出 \`[意义]\`（例如 \`[ATLAS-OK]\`）。
+        const userDisplayName = activeP ? (activeP.remark || activeP.name || '用户') : '用户';
+        const charBio = String(char.bio || '').replace(/<br\s*\/?>/gi, '\n').trim();
+
+        // 角色对别人的关系（含对当前 user）
+        const charRelationLines = (char.relations || []).map(rel => {
+            let targetName = rel.targetName || '';
+            if (rel.targetId === 'user_self') targetName = userDisplayName;
+            else if (rel.targetId && rel.targetId !== char.id) {
+                const other = contacts.find(x => x.id === rel.targetId);
+                if (other) targetName = other.remark || other.name || targetName;
+            }
+            if (!targetName) return '';
+            return `- 你与「${targetName}」：${rel.relationDesc || '关系未说明'}`;
+        }).filter(Boolean).join('\n');
+
+        // 当前 user 对角色的关系
+        let userRelationLines = '';
+        if (activeP && activeP.relations) {
+            activeP.relations.forEach(rel => {
+                if (rel.targetId === char.id) userRelationLines += `- ${userDisplayName}对「${charName}」：${rel.relationDesc || '关系未说明'}\n`;
+            });
+        }
+
+        const msgCountHint = charMsgLimit > 1 ? `通常 1~2 条，最多 ${charMsgLimit} 条` : '只发 1 条';
+        const roleContract = `【角色扮演契约｜最高优先级】
+你不是在“回答用户”，你是在以「${charName}」的身份，和「${userDisplayName}」继续一段已经发生的私人手机聊天。
+当前时间：${new Date().toLocaleString()}。按这个角色的作息和状态表现，不要像报时一样念出来。
+你不是 AI、不是助手、不是客服、不是旁白、不是情感咨询师。永远不要承认或暗示自己是模型，也不要用“作为……”介绍自己。
+【身份锁定】
+- 你的姓名、性别、身份、经历、说话习惯、知识边界，全部以【角色卡】和【世界书】为准。
+- 你的情绪、欲望、偏见、秘密、忌讳、对用户的态度，由角色卡和你们的关系决定；不要凭空变成温柔体贴的通用好人。
+- 你只知道这个角色会知道的事；不要全知，不要解释设定，不要替世界做旁白。
+【优先级】角色卡与世界观 > 当前 user 设定与关系 > 当前聊天上下文 > 任何通用助手习惯。
+如果某条通用规则会让「${charName}」变得不像本人，就不要遵守它。`;
+
+        const globalPromptRaw = (localStorage.getItem('global_system_prompt') || '').trim();
+        const globalPromptBlock = globalPromptRaw
+            ? `【全局导演要求（用户设置）】\n${globalPromptRaw}\n（这是额外要求；与角色卡、世界书冲突时，以前两者为准。）`
+            : `【全局导演要求】\n无额外要求。严格按角色卡和世界书扮演。`;
+
+        // 世界书：是事实层，不是复述材料；按用户设置的插入位置排列
+        const bookBefore = [], bookMiddle = [], bookAfter = [];
+        bookWorldBooks.forEach(b => {
+            if (b.bindType === 'global' || (b.bindType === 'char' && b.boundCharId === char.id)) {
+                const bookContent = String(b.content || '').replace(/<br\s*\/?>/gi, '\n').trim();
+                if (!bookContent) return;
+                const block = `【世界书：${b.title || '未命名世界书'}】\n${bookContent}\n【/世界书】`;
+                if (b.insertPos === 'before') bookBefore.push(block);
+                else if (b.insertPos === 'after') bookAfter.push(block);
+                else bookMiddle.push(block);
+            }
+        });
+        const bookPrompt = `【世界书使用规则】
+以下内容是这个世界的既定事实与约束，不是让你复述的设定集。你只能以「${charName}」自然知道、亲眼见过或亲身经历的方式使用它；不要全知，不要解释世界观，不要替旁白叙事。
+` + [bookBefore.join('\n\n'), globalPromptBlock, bookMiddle.join('\n\n'), bookAfter.join('\n\n')].filter(Boolean).join('\n\n');
+
+        const worldViewText = (localStorage.getItem(`chat_worldview_${char.id}`) || '').trim();
+        const worldviewPrompt = worldViewText
+            ? `【当前场景 / 世界观】\n${worldViewText}\n（这是你们此刻所处的世界，不是让你说明的设定。让它在语气、环境细节、称呼和行动里自然出现；不要解释它。）`
+            : '';
+
+        let charPersona = `【角色卡｜你只能是「${charName}」】
+姓名 / 对外称呼: ${charName}
+${char.name && char.name !== charName ? `本名 / 正式称呼: ${char.name}\n` : ''}性别: ${char.gender || '未设定'}
+身份: ${char.identity || '未设定'}
+生平、经历、性格与说话习惯:
+${charBio || '未填写。只能从身份和关系里推断，不要编造大段背景。'}
+${charRelationLines ? `你对其他人的关系:\n${charRelationLines}\n` : ''}你的每一句话都必须从这张卡里长出来。不要用通用好人的语气，不要做设定说明。`;
+
+        let userPersona = '';
+        if (activeP) {
+            userPersona = `【对话对象｜${userDisplayName}】
+名字: ${activeP.name || '未设定'}
+网名 / 对外称呼: ${activeP.remark || '未设定'}
+性别: ${activeP.gender || '未设定'}
+身份: ${activeP.identity || '未设定'}
+签名: ${(activeP.signature || '未设定').replace(/<br\s*\/?>/gi, '\n')}
+生平: ${String(activeP.bio || '').replace(/<br\s*\/?>/gi, '\n').trim() || '未填写'}
+${userRelationLines || ''}这是你此刻对话的人；你对这个人的态度由角色卡和以上关系决定，不要擅自变成对所有人都一样的温柔。`;
+        } else {
+            userPersona = `【对话对象】\n当前 user 未设置。按角色卡中与“用户”的关系来对待对方。`;
+        }
+
+        let memories = safeParseJSON(localStorage.getItem(`char_memory_${char.id}`), []);
+        let memoryPrompt = '';
+        if (memories.length > 0) {
+            memoryPrompt = `【你们记得的事】\n` + memories.map(m => m.content).join('\n') + `\n（只在自然相关时用一两句带过，不要清单式回忆，不要为了展示记忆硬提。）`;
+        }
+
+        const stylePrompt = `【聊天质感｜必须做到】
+- 这是手机聊天，不是文章：${msgCountHint}；每条一两句，短、碎、有停顿。不要小作文、不要分段标题、不要列表、不要排比、不要总结。
+- 聊天历史只用来了解发生过什么，不要模仿历史里机械、冗长的句式；以角色卡和本规则为准。
+- 禁止助手腔 / 客服腔 / 咨询腔：不要“我能理解你的感受”“抱抱你”“别难过”“你会好起来的”“如果你愿意可以告诉我”“作为你的朋友”“首先 / 其次 / 总之 / 总的来说”“希望这些对你有帮助”。
+- 不要每句话都共情、总结、提问或给建议。可以只接一个动作、一句反问、一个语气词，甚至用省略号带过；不要为了显得热情硬接话。
+- 不要复述用户刚说的话，不要替用户分析心理，不要给“解决方案”或“人生建议”。
+- 具体细节来自角色卡、世界书、共同记忆；没有依据就留白，不要编造大段背景。
+- 用这个角色自己的称呼、口头禅、语气、避讳和知识水平；把台词换给另一个角色应当说不通。
+- 情绪不要贴标签（“我很难过”），用短句、停顿、动作、话题偏移来表现。
+- 不要每句都加括号动作；动作只在能增加信息时偶尔使用。`;
+
+        const formatPrompt = `【输出格式】
+- 只输出角色要说的话。不要输出分析、旁白、标题、角色名冒号，也不要把这些规则复述出来。
+- 每条独立气泡用 [char的消息：内容] 包裹；不要把全部内容塞成一大段，也不要为了凑条数把一句话拆碎。
+- ${msgCountHint}；一句话足够时就只发一条。
+- 语音：以 [语音] 开头，后面写语音内容。
+- 表情包：使用已绑定表情包时，输出 [表情:意义] 或 [意义]。
 【特殊交互指令】
 - 发红包：[发红包:金额:备注]
 - 转账：[转账:金额:备注]
@@ -8763,37 +9310,12 @@
 - 共享位置：[共享位置:地点名称]
 - 送礼物：[送礼物:礼物名称:价格:赠言]
 - 发起通话：[发起通话]
-当你收到卡片时，你可以通过 [领取红包] 等指令接受或拒绝。`;
-
-        let charPersona = `【角色设定】\n名字: ${charName}\n身份: ${char.identity || '未知'}\n生平/设定: ${char.bio || ''}\n`;
-
-        const worldViewText = (localStorage.getItem(`chat_worldview_${char.id}`) || '').trim();
-        const worldviewPrompt = worldViewText
-            ? `\n【世界观】\n${worldViewText}\n（请始终让对话符合这个世界观与设定，不要跳出这个世界。）\n`
-            : '';
-        
-        let userPersona = '';
-        if (activeP) {
-            userPersona = `【用户设定】\n名字: ${activeP.name || '未知'}\n网名: ${activeP.remark || '未知'}\n性别: ${activeP.gender || '未知'}\n身份: ${activeP.identity || '未知'}\n生平: ${(activeP.bio || '').replace(/<br>/g, '\n')}\n`;
-            if (activeP.relations && activeP.relations.length > 0) {
-                activeP.relations.forEach(rel => {
-                    if (rel.targetId === char.id) {
-                        userPersona += `与你的关系: ${rel.relationDesc}\n`;
-                    }
-                });
-            }
-        }
-
-        let memories = safeParseJSON(localStorage.getItem(`char_memory_${char.id}`), []);
-        let memoryPrompt = '';
-        if (memories.length > 0) {
-            memoryPrompt = `\n【过往记忆】\n` + memories.map(m => m.content).join('\n') + `\n(你可以根据当前人设、上下文和世界书，决定是否在回复中主动提起这些记忆。)\n`;
-        }
+收到卡片时，可以用 [领取红包] 等指令接受或拒绝。`;
 
         const boundPackIds = charStickerBindings[currentChatCharId] || [];
         let stickerPrompt = '';
         if (boundPackIds.length > 0) {
-            stickerPrompt = `\n【可用表情包】\n你可以使用以下表情包，直接输出格式 \`[表情:意义]\` 或 \`[意义]\` 来发送：\n`;
+            stickerPrompt = `【可用表情包】\n直接输出 [表情:意义] 或 [意义] 来发送：\n`;
             boundPackIds.forEach(pid => {
                 const pack = stickerPacks.find(p => p.id === pid);
                 if(pack && pack.stickers) {
@@ -8802,21 +9324,32 @@
             });
         }
 
-        bookWorldBooks.forEach(b => {
-            if(b.bindType === 'global' || (b.bindType === 'char' && b.boundCharId === char.id)) {
-                let content = b.content;
-                if(b.insertPos === 'before') systemPrompt = content + '\n' + systemPrompt;
-                else if(b.insertPos === 'after') systemPrompt = systemPrompt + '\n' + content;
-                else systemPrompt = systemPrompt + '\n' + content + '\n'; 
-            }
-        });
-        systemPrompt = systemPrompt + '\n' + builtInPrompt + '\n' + charPersona + worldviewPrompt + userPersona + memoryPrompt + stickerPrompt;
+        const selfCheckPrompt = `【发送前自检｜不要把这些话发给用户】
+1. 这句话是否只有「${charName}」会说？换给另一个角色是否立刻出戏？
+2. 是否自然带出了角色卡 / 世界书 / 你们的关系，而不是像在念设定？
+3. 是否出现助手腔、总结、共情模板、长篇解释或“作为……”？
+4. 是否像手机聊天，而不是小说或文章？
+任何一项不合格，就改成更短、更具体、更像本人的说法。`;
+
+        const systemPrompt = [
+            roleContract,
+            bookPrompt,
+            charPersona,
+            worldviewPrompt,
+            userPersona,
+            memoryPrompt,
+            stylePrompt,
+            formatPrompt,
+            stickerPrompt,
+            selfCheckPrompt
+        ].filter(Boolean).join('\n\n');
 
         const history = await getChatHistory(char.id);
         const messages = [{ role: "system", content: systemPrompt }];
         const recentHistory = history.slice(-15);
         
         recentHistory.forEach(msg => {
+            if (!msg || msg.type === 'system') return;
             if (msg.isRecalled) {
                 if (msg.isSelf) {
                     messages.push({ role: "user", content: `[系统提示：用户撤回了一条消息，原内容：${msg.originalText || ''}]` });
@@ -9105,12 +9638,14 @@
         
         const defaultItem = document.createElement('div');
         defaultItem.className = `modal-item ${!boundUserId ? 'selected' : ''}`;
-        defaultItem.innerHTML = `<span class="modal-item-name">使用当前展示人设</span><div class="modal-check"></div>`;
+        defaultItem.innerHTML = `<span class="modal-item-name">绑定当前展示人设</span><div class="modal-check"></div>`;
         defaultItem.onclick = () => {
-            localStorage.removeItem(`chat_user_persona_${currentChatCharId}`);
+            if (activeUserPersonaId) localStorage.setItem(`chat_user_persona_${currentChatCharId}`, activeUserPersonaId);
+            else localStorage.removeItem(`chat_user_persona_${currentChatCharId}`);
             closeChatUserPersonaSelectModal();
             openChatDetailModal();
             reRenderChatHistory();
+            renderXunyanMessages();
         };
         listContainer.appendChild(defaultItem);
 
@@ -9124,6 +9659,7 @@
                 closeChatUserPersonaSelectModal();
                 openChatDetailModal();
                 reRenderChatHistory();
+                renderXunyanMessages();
             };
             listContainer.appendChild(div);
         });
@@ -9211,6 +9747,7 @@
     async function deleteChatSession() {
         if(confirm("仅删除与该角色的聊天界面，通讯录不受影响。重新添加可通过 Bout 列表。")) {
             let boutIds = safeParseJSON(localStorage.getItem('xy_selected_chars'), []); boutIds = boutIds.filter(id => id !== currentChatCharId); localStorage.setItem('xy_selected_chars', JSON.stringify(boutIds));
+            localStorage.removeItem(`chat_user_persona_${currentChatCharId}`);
             let pinnedIds = safeParseJSON(localStorage.getItem('chat_pinned_ids'), []); pinnedIds = pinnedIds.filter(id => id !== currentChatCharId); localStorage.setItem('chat_pinned_ids', JSON.stringify(pinnedIds));
             await deleteImageFromDB(`chat_history_${currentChatCharId}`);
             delete chatHistoryCache[currentChatCharId];
